@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ApexAthletics - Lifestyle Apparel & Running Gear</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131b2e;
+      --card: #1a243b;
+      --border: #2a3754;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --accent: #2563eb;
+      --success: #10b981;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 60px; }
+    header { background: var(--surface); border-bottom: 1px solid var(--border); padding: 16px 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .brand { font-size: 20px; font-weight: 800; color: var(--primary); letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+    
+    .search-bar { display: flex; gap: 8px; flex: 1; max-width: 480px; }
+    .search-input { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: 10px 14px; color: var(--text); font-size: 14px; }
+    .search-input:focus { outline: none; border-color: var(--primary); }
+    .search-btn { background: var(--accent); color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px; }
+    
+    .nav-actions { display: flex; gap: 16px; align-items: center; }
+    .cart-btn { background: var(--accent); color: white; border: none; padding: 10px 18px; border-radius: 6px; cursor: pointer; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+    .cart-count { background: #ef4444; color: white; border-radius: 99px; padding: 2px 7px; font-size: 12px; }
+    
+    .container { max-width: 1200px; margin: 24px auto; padding: 0 16px; display: grid; grid-template-columns: 260px 1fr; gap: 24px; }
+    .filters { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 18px; height: fit-content; }
+    .filter-group { margin-bottom: 20px; }
+    .filter-group h4 { font-size: 13px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; letter-spacing: 0.5px; }
+    .filter-btn { display: block; width: 100%; text-align: left; padding: 8px 12px; border-radius: 6px; background: transparent; border: 1px solid var(--border); color: var(--text); margin-bottom: 6px; cursor: pointer; font-size: 13px; transition: all 0.15s; }
+    .filter-btn:hover { background: rgba(56, 189, 248, 0.1); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: white; font-weight: 600; }
+    .filter-clear { background: none; border: none; color: var(--muted); font-size: 12px; cursor: pointer; margin-top: 8px; text-decoration: underline; }
+    
+    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .product-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; transition: transform 0.15s, border-color 0.15s; }
+    .product-card:hover { transform: translateY(-3px); border-color: var(--primary); }
+    .product-img { width: 100%; height: 160px; object-fit: cover; background: #1e293b; display: flex; align-items: center; justify-content: center; font-size: 48px; cursor: pointer; }
+    .product-info { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+    .product-badges { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .badge { font-size: 11px; padding: 2px 8px; border-radius: 4px; font-weight: 600; text-transform: uppercase; background: #1e293b; color: var(--muted); border: 1px solid var(--border); }
+    .badge-yellow { background: rgba(234, 179, 8, 0.15); color: #facc15; border-color: rgba(234, 179, 8, 0.3); }
+    .badge-size { background: rgba(56, 189, 248, 0.15); color: #38bdf8; border-color: rgba(56, 189, 248, 0.3); }
+    .product-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; cursor: pointer; }
+    .product-title:hover { color: var(--primary); }
+    .product-price { font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 12px; }
+    .btn-group { display: flex; gap: 8px; margin-top: auto; }
+    .view-btn { flex: 1; background: transparent; border: 1px solid var(--border); color: var(--text); padding: 8px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
+    .view-btn:hover { background: rgba(255,255,255,0.05); }
+    .add-to-cart { flex: 1.5; background: var(--accent); border: none; color: white; padding: 8px; border-radius: 6px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .add-to-cart:hover { background: #1d4ed8; }
+    
+    /* Modals */
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.8); z-index: 100; align-items: center; justify-content: center; padding: 16px; }
+    .modal-box { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; max-width: 520px; width: 100%; padding: 24px; box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5); }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    
+    /* Toast Notification */
+    #toast-msg { display: none; position: fixed; bottom: 24px; right: 24px; background: #065f46; color: #a7f3d0; border: 1px solid #059669; padding: 12px 20px; border-radius: 8px; font-weight: 600; z-index: 200; box-shadow: 0 10px 15px -3px rgba(0,0,0,0.4); }
+    
+    /* Guest btn */
+    .guest-btn { background: #1e293b; color: #94a3b8; border: 1px solid #334155; padding: 12px 16px; border-radius: 6px; cursor: pointer; margin-top: 10px; width: 100%; font-weight: 600; font-size: 14px; }
+    .guest-btn:hover { color: #f8fafc; border-color: var(--primary); }
+    .checkout-screen { display: none; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 32px; max-width: 640px; margin: 40px auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">⚡ APEX ATHLETICS & APPAREL</div>
+    
+    <!-- Top Search Bar -->
+    <div class="search-bar">
+      <input 
+        type="search" 
+        id="search-input" 
+        class="search-input" 
+        placeholder="Search dresses, shoes, apparel..." 
+        aria-label="Search catalog"
+        onkeydown="if(event.key === 'Enter') executeSearch()"
+      />
+      <button id="search-submit" class="search-btn" onclick="executeSearch()">Search</button>
+    </div>
+
+    <div class="nav-actions">
+      <button class="cart-btn" id="open-cart-btn" onclick="openCart()">
+        🛒 Cart <span class="cart-count" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div id="shop-container" class="container">
+    <aside class="filters">
+      <!-- Category / Search filter state -->
+      <div id="search-active-pill" style="display:none; margin-bottom: 16px; background: rgba(56, 189, 248, 0.15); border: 1px solid var(--primary); padding: 8px 12px; border-radius: 6px; font-size: 13px;">
+        <span>Query: <strong id="active-query-text"></strong></span>
+        <button onclick="clearSearch()" style="float:right; background:none; border:none; color:var(--primary); cursor:pointer;">✕</button>
+      </div>
+
+      <!-- Color Filter -->
+      <div class="filter-group">
+        <h4>Color</h4>
+        <button class="filter-btn active" id="filter-color-all" onclick="filterColor('all')">All Colors</button>
+        <button class="filter-btn" id="filter-yellow" onclick="filterColor('yellow')">Yellow Only</button>
+        <button class="filter-btn" id="filter-blue" onclick="filterColor('blue')">Blue Only</button>
+        <button class="filter-btn" id="filter-red" onclick="filterColor('red')">Red Only</button>
+        <button class="filter-btn" id="filter-black" onclick="filterColor('black')">Black Only</button>
+      </div>
+
+      <!-- Size Filter -->
+      <div class="filter-group">
+        <h4>Size</h4>
+        <button class="filter-btn active" id="filter-size-all" onclick="filterSize('all')">All Sizes</button>
+        <button class="filter-btn" id="filter-size-s" onclick="filterSize('S')">Size S</button>
+        <button class="filter-btn" id="filter-size-m" onclick="filterSize('M')">Size M</button>
+        <button class="filter-btn" id="filter-size-l" onclick="filterSize('L')">Size L</button>
+      </div>
+
+      <!-- Price Filter -->
+      <div class="filter-group">
+        <h4>Max Price</h4>
+        <button class="filter-btn active" id="filter-price-all" onclick="filterPrice(10000)">All Prices</button>
+        <button class="filter-btn" id="filter-price-3000" onclick="filterPrice(3000)">Under ₹3,000</button>
+        <button class="filter-btn" id="filter-price-5000" onclick="filterPrice(5000)">Under ₹5,000</button>
+      </div>
+
+      <button class="filter-clear" onclick="resetFilters()">Reset All Filters</button>
+    </aside>
+
+    <main>
+      <div style="margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center;">
+        <h2 id="catalog-title">Catalog (10 items)</h2>
+        <span id="results-count-badge" style="font-size: 13px; color: var(--muted);">Showing all results</span>
+      </div>
+      <div class="products-grid" id="products-grid">
+        <!-- Injected dynamically -->
+      </div>
+    </main>
+  </div>
+
+  <!-- Product Detail Modal -->
+  <div id="product-detail-modal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="modal-product-title" style="font-size: 18px;">Product Details</h3>
+        <button onclick="closeProductModal()" style="background:none; border:none; color:var(--muted); font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <div style="display:flex; gap:16px; margin-bottom:16px;">
+        <div id="modal-product-emoji" style="font-size:64px; background:#1e293b; padding:16px; border-radius:8px; display:flex; align-items:center; justify-content:center;">👗</div>
+        <div>
+          <div id="modal-product-price" style="font-size: 22px; font-weight: 700; color: var(--primary); margin-bottom: 6px;">₹2,499</div>
+          <div style="display:flex; gap:6px; margin-bottom: 8px;">
+            <span id="modal-product-color-badge" class="badge badge-yellow">Yellow</span>
+            <span id="modal-product-size-badge" class="badge badge-size">Size M</span>
+          </div>
+          <p id="modal-product-desc" style="color:var(--muted); font-size:14px; line-height:1.5;">Vibrant yellow floral dress in breathable cotton.</p>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border); padding-top:16px; display:flex; gap:12px;">
+        <button id="modal-add-cart-btn" class="add-to-cart" style="padding:12px; font-size:15px;" onclick="addCurrentModalToCart()">
+          Add to Cart
+        </button>
+        <button onclick="closeProductModal()" style="padding:12px; background:transparent; border:1px solid var(--border); color:var(--muted); border-radius:6px; cursor:pointer;">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Modal -->
+  <div id="cart-view" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="cart-header-title">Your Shopping Bag (0 items)</h3>
+        <button onclick="closeCart()" style="background:none; border:none; color:var(--muted); font-size:18px; cursor:pointer;">✕</button>
+      </div>
+      <div id="cart-items" style="margin-bottom: 16px; max-height: 240px; overflow-y: auto;">
+        <!-- Injected via JS -->
+      </div>
+      <div style="border-top: 1px solid var(--border); padding-top: 14px; margin-bottom: 16px;">
+        <div style="display: flex; justify-content: space-between; font-weight: 700; font-size: 18px;">
+          <span>Subtotal:</span>
+          <span id="cart-total" style="color:var(--primary);">₹0</span>
+        </div>
+      </div>
+      <button id="proceed-checkout-btn" style="width: 100%; padding: 12px; background: var(--accent); color: white; border: none; border-radius: 6px; font-weight: 700; cursor: pointer; margin-bottom: 8px;" onclick="goToCheckout(false)">
+        Proceed to Checkout
+      </button>
+      <button id="guest-checkout-cta" class="guest-btn" onclick="goToCheckout(true)">
+        Continue as Guest (No Account Required)
+      </button>
+    </div>
+  </div>
+
+  <!-- Checkout View -->
+  <div id="checkout-view" class="checkout-screen">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;">
+      <h2 style="color: var(--primary);">Checkout: Order Review & Verification</h2>
+      <span style="background: #15803d; color: #bbf7d0; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;">VERIFIED CART</span>
+    </div>
+    <div style="background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 18px; margin-bottom: 20px;">
+      <h4 style="margin-bottom: 12px; font-size: 16px;">Order Summary</h4>
+      <div id="checkout-summary-items"></div>
+    </div>
+    <div style="display: flex; gap: 12px;">
+      <button id="place-order-btn" style="flex: 1; padding: 14px; background: #10b981; color: white; border: none; border-radius: 6px; font-weight: 700; font-size: 15px; cursor: pointer;" onclick="alert('Order Verified & Completed Successfully!')">
+        Place Order (Verified)
+      </button>
+      <button style="padding: 14px; background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 6px; cursor: pointer;" onclick="backToStore()">
+        Back to Store
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg">✓ Item added to bag!</div>
+
+  <script>
+    const products = [
+      { id: "dress-1", title: "Sunburst Summer Floral Dress (Yellow)", price: 2499, color: "yellow", size: "M", category: "dress", emoji: "👗", desc: "Vibrant yellow summer floral dress in lightweight cotton, size M." },
+      { id: "dress-2", title: "Golden Ray Cotton Midi Dress (Yellow)", price: 2899, color: "yellow", size: "M", category: "dress", emoji: "✨", desc: "Chic yellow midi dress under ₹3000 in size M." },
+      { id: "dress-3", title: "Lemon Chiffon Maxi Dress (Yellow)", price: 3499, color: "yellow", size: "L", category: "dress", emoji: "🌟", desc: "Formal lemon yellow chiffon maxi dress in size L." },
+      { id: "dress-4", title: "Sapphire Evening Gown (Blue)", price: 2999, color: "blue", size: "M", category: "dress", emoji: "👗", desc: "Elegant blue evening gown in size M." },
+      { id: "shoe-1", title: "Apex Velocity Nitro (Blue)", price: 4499, color: "blue", size: "M", category: "shoes", emoji: "👟", desc: "High performance blue road running shoe." },
+      { id: "shoe-2", title: "Apex Aero Stride (Blue)", price: 3899, color: "blue", size: "M", category: "shoes", emoji: "🏃‍♂️", desc: "Lightweight blue training shoes." },
+      { id: "shoe-3", title: "Apex Trail Blazer (Black)", price: 4799, color: "black", size: "L", category: "shoes", emoji: "🥾", desc: "Rugged black outdoor trail runners." },
+      { id: "shoe-4", title: "Apex Pulse Blaze (Red)", price: 2899, color: "red", size: "M", category: "shoes", emoji: "🔥", desc: "Speed running shoes in radiant red under ₹3000." },
+      { id: "shirt-1", title: "Apex AeroTech Yellow Training Tee", price: 1499, color: "yellow", size: "M", category: "apparel", emoji: "👕", desc: "High-visibility yellow performance tee, size M." },
+      { id: "jacket-1", title: "Apex WindShield Running Jacket", price: 2999, color: "yellow", size: "M", category: "apparel", emoji: "🧥", desc: "Weather-resistant yellow running jacket under ₹3000." }
+    ];
+
+    let cart = [];
+    let activeColor = 'all';
+    let activeSize = 'all';
+    let maxPrice = 10000;
+    let searchQuery = '';
+    let selectedModalProduct = null;
+
+    function renderProducts() {
+      const grid = document.getElementById('products-grid');
+      const filtered = products.filter(p => {
+        const matchColor = activeColor === 'all' || p.color.toLowerCase() === activeColor.toLowerCase();
+        const matchSize = activeSize === 'all' || p.size.toUpperCase() === activeSize.toUpperCase();
+        const matchPrice = p.price <= maxPrice;
+        const matchSearch = !searchQuery || 
+          p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+          p.category.toLowerCase().includes(searchQuery.toLowerCase()) || 
+          p.color.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchColor && matchSize && matchPrice && matchSearch;
+      });
+
+      document.getElementById('catalog-title').innerText = `Catalog (${filtered.length} items)`;
+      document.getElementById('results-count-badge').innerText = `${filtered.length} products match filters`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; padding: 40px; text-align: center; color: var(--muted); background: var(--card); border-radius: 8px;">
+          <p style="font-size: 18px; margin-bottom: 8px;">No matching items found</p>
+          <button onclick="resetFilters()" class="filter-btn active" style="max-width: 200px; margin: 0 auto;">Reset Filters</button>
+        </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="product-card" id="card-${p.id}">
+          <div class="product-img" onclick="openProductModal('${p.id}')">${p.emoji}</div>
+          <div class="product-info">
+            <div class="product-badges">
+              <span class="badge ${p.color === 'yellow' ? 'badge-yellow' : ''}">${p.color}</span>
+              <span class="badge badge-size">Size ${p.size}</span>
+            </div>
+            <h3 class="product-title" id="title-${p.id}" onclick="openProductModal('${p.id}')">${p.title}</h3>
+            <div class="product-price">₹${p.price.toLocaleString('en-IN')}</div>
+            <div class="btn-group">
+              <button class="view-btn" id="view-${p.id}" onclick="openProductModal('${p.id}')">Details</button>
+              <button class="add-to-cart" id="add-${p.id}" onclick="addToCart('${p.id}')">Add to Bag</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function executeSearch() {
+      const input = document.getElementById('search-input');
+      searchQuery = input.value.trim();
+      const pill = document.getElementById('search-active-pill');
+      if (searchQuery) {
+        document.getElementById('active-query-text').innerText = searchQuery;
+        pill.style.display = 'block';
+      } else {
+        pill.style.display = 'none';
+      }
+      renderProducts();
+    }
+
+    function clearSearch() {
+      document.getElementById('search-input').value = '';
+      searchQuery = '';
+      document.getElementById('search-active-pill').style.display = 'none';
+      renderProducts();
+    }
+
+    function filterColor(c) {
+      activeColor = c;
+      document.querySelectorAll('[id^="filter-color-"], #filter-yellow, #filter-blue, #filter-red, #filter-black').forEach(el => el.classList.remove('active'));
+      const activeEl = document.getElementById(`filter-${c}`) || document.getElementById('filter-color-all');
+      if (activeEl) activeEl.classList.add('active');
+      renderProducts();
+    }
+
+    function filterSize(s) {
+      activeSize = s;
+      document.querySelectorAll('[id^="filter-size-"]').forEach(el => el.classList.remove('active'));
+      const activeEl = document.getElementById(`filter-size-${s.toLowerCase()}`);
+      if (activeEl) activeEl.classList.add('active');
+      renderProducts();
+    }
+
+    function filterPrice(p) {
+      maxPrice = p;
+      document.querySelectorAll('[id^="filter-price-"]').forEach(el => el.classList.remove('active'));
+      const activeEl = p >= 10000 ? document.getElementById('filter-price-all') : document.getElementById(`filter-price-${p}`);
+      if (activeEl) activeEl.classList.add('active');
+      renderProducts();
+    }
+
+    function resetFilters() {
+      activeColor = 'all';
+      activeSize = 'all';
+      maxPrice = 10000;
+      clearSearch();
+      filterColor('all');
+      filterSize('all');
+      filterPrice(10000);
+    }
+
+    function openProductModal(id) {
+      const p = products.find(item => item.id === id);
+      if (!p) return;
+      selectedModalProduct = p;
+      document.getElementById('modal-product-title').innerText = p.title;
+      document.getElementById('modal-product-emoji').innerText = p.emoji;
+      document.getElementById('modal-product-price').innerText = `₹${p.price.toLocaleString('en-IN')}`;
+      document.getElementById('modal-product-color-badge').innerText = p.color;
+      document.getElementById('modal-product-size-badge').innerText = `Size ${p.size}`;
+      document.getElementById('modal-product-desc').innerText = p.desc;
+      document.getElementById('product-detail-modal').style.display = 'flex';
+    }
+
+    function closeProductModal() {
+      document.getElementById('product-detail-modal').style.display = 'none';
+      selectedModalProduct = null;
+    }
+
+    function addCurrentModalToCart() {
+      if (selectedModalProduct) {
+        addToCart(selectedModalProduct.id);
+        closeProductModal();
+      }
+    }
+
+    function addToCart(id) {
+      const p = products.find(item => item.id === id);
+      if (p) {
+        cart.push(p);
+        document.getElementById('cart-count').innerText = cart.length;
+        showToast(`Added to Bag: ${p.title} (Size ${p.size})`);
+        openCart();
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.innerText = `✓ ${msg}`;
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    }
+
+    function openCart() {
+      const modal = document.getElementById('cart-view');
+      const itemsList = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const titleEl = document.getElementById('cart-header-title');
+      
+      titleEl.innerText = `Your Shopping Bag (${cart.length} item${cart.length === 1 ? '' : 's'})`;
+
+      if (cart.length === 0) {
+        itemsList.innerHTML = '<p style="color:var(--muted); text-align:center; padding:20px;">Your bag is currently empty.</p>';
+        totalEl.innerText = '₹0';
+      } else {
+        const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+        itemsList.innerHTML = cart.map((item, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; background:var(--card); padding:10px 14px; border-radius:6px; border:1px solid var(--border);">
+            <div>
+              <div style="font-weight:600; font-size:14px;">${item.emoji} ${item.title}</div>
+              <div style="font-size:12px; color:var(--muted);">Size: ${item.size} • Color: ${item.color}</div>
+            </div>
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span style="font-weight:700; color:var(--primary);">₹${item.price.toLocaleString('en-IN')}</span>
+              <button onclick="removeFromCart(${idx})" style="background:none; border:none; color:#ef4444; cursor:pointer;">✕</button>
+            </div>
+          </div>
+        `).join('');
+        totalEl.innerText = `₹${total.toLocaleString('en-IN')}`;
+      }
+      modal.style.display = 'flex';
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      document.getElementById('cart-count').innerText = cart.length;
+      openCart();
+    }
+
+    function closeCart() {
+      document.getElementById('cart-view').style.display = 'none';
+    }
+
+    function goToCheckout(isGuest) {
+      closeCart();
+      document.getElementById('shop-container').style.display = 'none';
+      const checkout = document.getElementById('checkout-view');
+      checkout.style.display = 'block';
+
+      const summary = document.getElementById('checkout-summary-items');
+      const total = cart.reduce((acc, curr) => acc + curr.price, 0);
+      summary.innerHTML = `
+        <p style="margin-bottom:6px;"><strong>Customer Mode:</strong> ${isGuest ? 'Guest Checkout (Anonymous)' : 'Registered Member'}</p>
+        <p style="margin-bottom:6px;"><strong>Items Verified (${cart.length}):</strong></p>
+        <ul style="margin-left:20px; margin-bottom:10px; color:var(--text);">
+          ${cart.map(i => `<li>${i.title} - Size ${i.size} (₹${i.price.toLocaleString('en-IN')})</li>`).join('')}
+        </ul>
+        <p style="font-size: 18px; color: var(--primary); margin-top: 8px; font-weight:700;">Total Due: ₹${total.toLocaleString('en-IN')}</p>
+      `;
+    }
+
+    function backToStore() {
+      document.getElementById('checkout-view').style.display = 'none';
+      document.getElementById('shop-container').style.display = 'grid';
+      renderProducts();
+    }
+
+    // Initial render
+    renderProducts();
+  </script>
+</body>
+</html>

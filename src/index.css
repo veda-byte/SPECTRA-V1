@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-blush: #fff6fa;
+  --color-plum: #2e1433;
+  --color-plum-soft: #5f3c66;
+  --color-plum-muted: #8c6a92;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #fff6fa;
+    color: #2e1433;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  /* Custom pastel scrollbar */
+  ::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #fff1f7;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #f472b6, #c084fc);
+    border-radius: 999px;
+    border: 2px solid #fff1f7;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ec4899, #a855f7);
+  }
+
+  /* Custom range slider for JourneyPlayer */
+  input[type="range"].spectra-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+  }
+
+  input[type="range"].spectra-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #fbcfe8, #e9d5ff, #fed7aa);
+  }
+
+  input[type="range"].spectra-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 16px;
+    width: 16px;
+    margin-top: -5px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.45);
+    transition: transform 150ms ease, box-shadow 150ms ease;
+  }
+
+  input[type="range"].spectra-slider::-webkit-slider-thumb:hover {
+    transform: scale(1.18);
+    box-shadow: 0 4px 14px rgba(236, 72, 153, 0.55);
+  }
+
+  input[type="range"].spectra-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #fbcfe8, #e9d5ff, #fed7aa);
+  }
+
+  input[type="range"].spectra-slider::-moz-range-thumb {
+    height: 16px;
+    width: 16px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ec4899, #a855f7);
+    border: 2px solid #ffffff;
+    box-shadow: 0 2px 10px rgba(236, 72, 153, 0.45);
+  }
+}
+
+.spectra-backdrop {
+  background-color: #fff6fa;
+  background-image:
+    radial-gradient(ellipse 65% 48% at 12% 8%, rgba(244, 114, 182, 0.24), transparent 62%),
+    radial-gradient(ellipse 58% 46% at 88% 12%, rgba(192, 132, 252, 0.22), transparent 60%),
+    radial-gradient(ellipse 55% 45% at 78% 88%, rgba(253, 186, 116, 0.22), transparent 62%),
+    radial-gradient(ellipse 50% 42% at 18% 82%, rgba(103, 232, 249, 0.14), transparent 60%),
+    radial-gradient(circle, rgba(236, 72, 153, 0.08) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 28px 28px;
+}
+
+.spectra-panel {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(244, 114, 182, 0.24);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+    0 16px 40px -20px rgba(190, 24, 93, 0.18),
+    0 6px 16px -8px rgba(126, 34, 206, 0.08);
+}
+
+.spectra-well {
+  background: rgba(255, 244, 250, 0.85);
+  border: 1px solid rgba(244, 114, 182, 0.22);
+}
+
+.spectra-btn-primary {
+  background: linear-gradient(135deg, #ec4899 0%, #d946ef 52%, #a855f7 100%);
+  color: #ffffff;
+  box-shadow:
+    0 10px 24px -8px rgba(219, 39, 119, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.spectra-btn-primary:hover {
+  background: linear-gradient(135deg, #f43f5e 0%, #ec4899 50%, #c084fc 100%);
+  box-shadow:
+    0 14px 28px -8px rgba(219, 39, 119, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
